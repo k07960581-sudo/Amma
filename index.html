@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Little Surprise for You, Amma • 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+            --font-body: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+            --bg-deep: #15060a;
+            --bg-rosewood: #2a0c14;
+            --bg-burgundy: #461522;
+            --bg-glow: #5d1b2c;
+
+            --gold-100: #fff8e7;
+            --gold-200: #f6e2b3;
+            --gold-300: #e8c780;
+            --gold-400: #d4a652;
+            --blush-cream: #fbf1eb;
+            --blush-soft: rgba(251, 241, 235, 0.88);
+
+            --glass-bg: rgba(34, 10, 16, 0.72);
+            --glass-border: rgba(232, 199, 128, 0.34);
+            --glass-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 248, 231, 0.06) inset;
+        }
+
+        html, body {
+            min-height: 100%;
+            min-height: 100dvh;
+            width: 100%;
+            font-family: var(--font-body);
+            color: var(--blush-cream);
+            background:
+                radial-gradient(circle at 20% 15%, rgba(120, 34, 56, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 82% 85%, rgba(98, 28, 45, 0.42) 0%, transparent 48%),
+                radial-gradient(circle at 50% 40%, var(--bg-burgundy) 0%, var(--bg-rosewood) 48%, var(--bg-deep) 100%);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        button, textarea {
+            font-family: inherit;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        #particle-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .stage {
+            position: relative;
+            z-index: 4;
+            min-height: 100dvh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 28px 18px 44px;
+            gap: 20px;
+        }
+
+        .progress-dots {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(232, 199, 128, 0.25);
+            border: 1px solid rgba(232, 199, 128, 0.42);
+            transition: width 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .dot.active {
+            width: 24px;
+            background: linear-gradient(90deg, var(--gold-200), var(--gold-400));
+            box-shadow: 0 0 12px rgba(246, 226, 179, 0.55);
+        }
+
+        .dot.done {
+            background: rgba(232, 199, 128, 0.65);
+        }
+
+        .scene-layout {
+            width: 100%;
+            max-width: 1040px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            position: relative;
+        }
+
+        .sticker-slot {
+            flex: 0 0 185px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .sticker-card {
+            width: 175px;
+            background: #fffaf4;
+            padding: 9px 9px 14px;
+            border-radius: 18px;
+            border: 4px solid #ffffff;
+            box-shadow:
+                0 18px 36px -8px rgba(0, 0, 0, 0.62),
+                0 0 22px rgba(246, 226, 179, 0.16);
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+
+        .sticker-left .sticker-card {
+            transform: rotate(-7deg);
+            animation: floatLeft 5.6s ease-in-out infinite;
+        }
+
+        .sticker-right .sticker-card {
+            transform: rotate(7deg);
+            animation: floatRight 6.2s ease-in-out infinite;
+        }
+
+        .sticker-left .sticker-card:hover {
+            transform: rotate(-2deg) scale(1.06);
+            box-shadow: 0 24px 44px -8px rgba(0, 0, 0, 0.72), 0 0 28px rgba(246, 226, 179, 0.3);
+        }
+
+        .sticker-right .sticker-card:hover {
+            transform: rotate(2deg) scale(1.06);
+            box-shadow: 0 24px 44px -8px rgba(0, 0, 0, 0.72), 0 0 28px rgba(246, 226, 179, 0.3);
+        }
+
+        @keyframes floatLeft {
+            0%, 100% { transform: rotate(-7deg) translateY(0); }
+            50%      { transform: rotate(-5deg) translateY(-10px); }
+        }
+
+        @keyframes floatRight {
+            0%, 100% { transform: rotate(7deg) translateY(0); }
+            50%      { transform: rotate(5deg) translateY(-12px); }
+        }
+
+        .sticker-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 58px;
+            height: 20px;
+            background: rgba(246, 226, 179, 0.52);
+            border-radius: 3px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+            backdrop-filter: blur(2px);
+            pointer-events: none;
+        }
+
+        .sticker-right .sticker-tape {
+            transform: translateX(-50%) rotate(3deg);
+        }
+
+        .sticker-frame {
+            width: 100%;
+            aspect-ratio: 4 / 4.4;
+            border-radius: 12px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #fbe8dc 0%, #f2cfd1 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+        }
+
+        .sticker-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .sticker-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: #6b2938;
+        }
+
+        .sticker-placeholder .ph-emoji {
+            font-size: 2.2rem;
+            line-height: 1;
+        }
+
+        .sticker-placeholder .ph-text {
+            font-size: 0.72rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .sticker-caption {
+            margin-top: 8px;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 0.86rem;
+            color: #4a1c26;
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .sticker-upload-badge {
+            position: absolute;
+            right: -8px;
+            bottom: -8px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #2b0f15;
+            border: 2px solid var(--gold-200);
+            color: var(--gold-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+            cursor: pointer;
+            opacity: 0.85;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .sticker-upload-badge:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .sticker-upload-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .card-shell {
+            flex: 1 1 auto;
+            width: 100%;
+            max-width: 490px;
+            position: relative;
+        }
+
+        .glass-card {
+            width: 100%;
+            border-radius: 28px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            padding: 44px 30px 38px;
+            text-align: center;
+            transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .glass-card.is-exiting {
+            opacity: 0;
+            transform: scale(0.95) translateY(-14px);
+            pointer-events: none;
+        }
+
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 12%;
+            right: 12%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(246, 226, 179, 0.78), transparent);
+            pointer-events: none;
+        }
+
+        @keyframes cardEnter {
+            from { opacity: 0; transform: scale(0.94) translateY(20px); }
+            to   { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .seal-wrap {
+            width: 78px;
+            height: 78px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: radial-gradient(circle at 32% 28%, #fae8bd 0%, #d4a652 55%, #9f6f26 100%);
+            box-shadow:
+                0 10px 28px rgba(0, 0, 0, 0.45),
+                0 0 28px rgba(232, 199, 128, 0.35),
+                inset 0 2px 6px rgba(255, 255, 255, 0.55);
+            animation: pulseGlow 3.2s ease-in-out infinite;
+        }
+
+        .seal-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border-radius: 50%;
+            border: 1px solid rgba(58, 28, 12, 0.28);
+        }
+
+        .seal-heart {
+            width: 30px;
+            height: 30px;
+            fill: #3d121c;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(232, 199, 128, 0.28), inset 0 2px 6px rgba(255, 255, 255, 0.55);
+            }
+            50% {
+                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 38px rgba(246, 226, 179, 0.52), inset 0 2px 6px rgba(255, 255, 255, 0.65);
+            }
+        }
+
+        .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold-300);
+            margin-bottom: 12px;
+            opacity: 0.94;
+        }
+
+        .headline {
+            font-family: var(--font-display);
+            font-size: clamp(1.9rem, 5.8vw, 2.55rem);
+            font-weight: 600;
+            line-height: 1.2;
+            background: linear-gradient(180deg, var(--gold-100) 0%, var(--gold-200) 58%, var(--gold-400) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 16px;
+        }
+
+        .subtext {
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.68;
+            color: var(--blush-soft);
+            margin-bottom: 26px;
+        }
+
+        .ornament-line {
+            width: 88px;
+            height: 1px;
+            margin: 0 auto 22px;
+            background: linear-gradient(90deg, transparent, var(--gold-300), transparent);
+            opacity: 0.65;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 13px 28px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            color: #2b0f15;
+            background: linear-gradient(135deg, var(--gold-100) 0%, var(--gold-300) 55%, var(--gold-400) 100%);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 18px rgba(232, 199, 128, 0.25);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), 0 0 26px rgba(246, 226, 179, 0.42);
+        }
+
+        .btn-gold:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: var(--gold-100);
+            background: rgba(232, 199, 128, 0.1);
+            border: 1px solid rgba(232, 199, 128, 0.4);
+            cursor: pointer;
+            transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+        }
+
+        .btn-ghost:hover {
+            background: rgba(232, 199, 128, 0.22);
+            border-color: rgba(246, 226, 179, 0.68);
+            transform: translateY(-1px);
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .playful-arena {
+            position: relative;
+            min-height: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .no-btn {
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+            position: relative;
+            z-index: 2;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .letter-stanzas {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 420px;
+            margin: 0 auto 24px;
+            font-size: clamp(0.95rem, 3.2vw, 1.04rem);
+            font-weight: 500;
+            line-height: 1.74;
+            color: var(--blush-cream);
+        }
+
+        .letter-highlight {
+            font-family: var(--font-display);
+            font-size: clamp(1.12rem, 3.6vw, 1.28rem);
+            font-weight: 600;
+            font-style: italic;
+            color: var(--gold-200);
+            line-height: 1.68;
+            padding: 4px 0;
+        }
+
+        .wish-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .wish-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(232, 199, 128, 0.25);
+            border: 1px solid rgba(232, 199, 128, 0.4);
+            transition: width 0.3s ease, background 0.3s ease;
+        }
+
+        .wish-dot.active {
+            width: 20px;
+            background: var(--gold-300);
+            box-shadow: 0 0 10px rgba(246, 226, 179, 0.5);
+        }
+
+        .wish-slide {
+            animation: wishFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes wishFadeIn {
+            from { opacity: 0; transform: translateX(14px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .note-textarea {
+            width: 100%;
+            min-height: 130px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            border: 1px solid rgba(232, 199, 128, 0.38);
+            background: rgba(20, 7, 10, 0.58);
+            color: var(--blush-cream);
+            font-size: 0.96rem;
+            font-weight: 500;
+            line-height: 1.65;
+            resize: vertical;
+            outline: none;
+            margin-bottom: 16px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .note-textarea::placeholder {
+            color: rgba(251, 241, 235, 0.45);
+        }
+
+        .note-textarea:focus {
+            border-color: var(--gold-300);
+            box-shadow: 0 0 0 3px rgba(232, 199, 128, 0.18);
+        }
+
+        .note-feedback {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--gold-200);
+            min-height: 1.2em;
+            margin-bottom: 12px;
+        }
+
+        .thank-you-state {
+            animation: cardEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .check-circle {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            background: radial-gradient(circle at 30% 30%, var(--gold-100), var(--gold-400));
+            color: #2b0f15;
+            box-shadow: 0 0 28px rgba(246, 226, 179, 0.45);
+        }
+
+        @media (max-width: 880px) {
+            .scene-layout {
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            .card-shell {
+                order: 2;
+                flex: 1 1 100%;
+                max-width: 490px;
+            }
+
+            .sticker-slot {
+                order: 1;
+                flex: 0 0 auto;
+            }
+
+            .sticker-card {
+                width: 118px;
+                padding: 6px 6px 10px;
+                border-width: 3px;
+                border-radius: 14px;
+            }
+
+            .sticker-tape {
+                width: 40px;
+                height: 14px;
+                top: -8px;
+            }
+
+            .sticker-placeholder .ph-emoji {
+                font-size: 1.55rem;
+            }
+
+            .sticker-placeholder .ph-text {
+                font-size: 0.6rem;
+            }
+
+            .sticker-caption {
+                font-size: 0.7rem;
+                margin-top: 5px;
+            }
+
+            .sticker-upload-badge {
+                width: 24px;
+                height: 24px;
+                right: -6px;
+                bottom: -6px;
+            }
+
+            .sticker-upload-badge svg {
+                width: 12px;
+                height: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stage { padding: 20px 14px 36px; gap: 14px; }
+            .glass-card { padding: 34px 20px 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <main class="stage">
+        <nav class="progress-dots" aria-label="Journey progress">
+            <span class="dot active" id="dot-1"></span>
+            <span class="dot" id="dot-2"></span>
+            <span class="dot" id="dot-3"></span>
+            <span class="dot" id="dot-4"></span>
+        </nav>
+
+        <div class="scene-layout">
+
+            <!-- LEFT SIDE STICKER PHOTO (DSR .jpeg) -->
+            <aside class="sticker-slot sticker-left" aria-label="Left memory sticker">
+                <div class="sticker-card">
+                    <span class="sticker-tape" aria-hidden="true"></span>
+                    <div class="sticker-frame" id="frame-1">
+                        <img id="img-sticker-1" class="hidden" alt="Amma sticker photo 1" />
+                        <div class="sticker-placeholder" id="ph-1">
+                            <span class="ph-emoji">🩷</span>
+                            <span class="ph-text">Amma Sticker 1<br>(DSR .jpeg)</span>
+                        </div>
+                    </div>
+                    <p class="sticker-caption">My safe place ✨</p>
+                    <label class="sticker-upload-badge" title="Upload cutout photo 1" aria-label="Upload cutout photo 1">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                        <input id="input-sticker-1" type="file" accept="image/*" class="hidden" />
+                    </label>
+                </div>
+            </aside>
+
+            <!-- CENTRAL INTERACTIVE GLASS CARD -->
+            <div class="card-shell">
+
+                <!-- STEP 1: INTRO -->
+                <section id="step-1" class="glass-card">
+                    <div class="seal-wrap" aria-hidden="true">
+                        <svg class="seal-heart" viewBox="0 0 24 24">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                        </svg>
+                    </div>
+                    <p class="eyebrow" style="margin-bottom: 10px; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: none; color: var(--blush-soft);">This is for you, Amma 🩷</p>
+                    <h1 class="headline" style="font-size: clamp(2.3rem, 7vw, 3rem); font-weight: 700; margin-bottom: 28px; line-height: 1.15;">Happy New Year 2027, Amma 🩷🌍</h1>
+                    <button id="open-surprise-btn" type="button" class="btn-gold">Open Surprise</button>
+                </section>
+
+                <!-- STEP 2: PLAYFUL YES / NO (Silent side-to-side dodging No) -->
+                <section id="step-2" class="glass-card hidden">
+                    <p class="eyebrow">Quick Question 💌</p>
+                    <h2 class="headline" style="font-size: clamp(1.55rem, 4.8vw, 2.05rem);">
+                        No matter how many years pass, can I still expect this same love... and the scoldings for eating too many chocolates?
+                    </h2>
+                    <div class="ornament-line" aria-hidden="true"></div>
+                    <div class="playful-arena" id="playful-arena">
+                        <div class="btn-row">
+                            <button id="yes-btn" type="button" class="btn-gold">Always, without a doubt! 🩷</button>
+                            <button id="no-btn" type="button" class="btn-ghost no-btn">No 🙈</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- STEP 3: THREE FINAL HEARTFELT WISHES -->
+                <article id="step-3" class="glass-card hidden" aria-live="polite">
+                    <!-- Wish 1 -->
+                    <div class="wish-slide" id="wish-0">
+                        <div class="letter-stanzas" style="margin-top: 8px;">
+                            <p>
+                                You walked into my life at just the right moment<br>
+                                and made everything feel softer, safer, and full of light. ✨
+                            </p>
+                            <p>
+                                Your warmth, your care, and even the little scoldings<br>
+                                have shaped me in ways words can barely reach. 🩷
+                            </p>
+                        </div>
+                        <div class="btn-row">
+                            <button type="button" class="btn-gold next-wish-btn" data-next="1">Next →</button>
+                        </div>
+                    </div>
+
+                    <!-- Wish 2 -->
+                    <div class="wish-slide hidden" id="wish-1">
+                        <div class="letter-stanzas" style="margin-top: 8px;">
+                            <p>
+                                For 2027, all I wish for you is endless happiness,<br>
+                                health, days that stay gentle on your heart,<br>
+                                and all the good things in the world, Amma. 🤍✨
+                            </p>
+                            <p>
+                                You deserve every bit of peace and joy<br>
+                                that you keep giving me without asking.
+                            </p>
+                        </div>
+                        <div class="btn-row">
+                            <button type="button" class="btn-ghost prev-wish-btn" data-prev="0">← Back</button>
+                            <button type="button" class="btn-gold next-wish-btn" data-next="2">Next →</button>
+                        </div>
+                    </div>
+
+                    <!-- Wish 3 -->
+                    <div class="wish-slide hidden" id="wish-2">
+                        <div class="letter-stanzas" style="margin-top: 8px;">
+                            <p class="letter-highlight">
+                                Not just this year, but every year,<br>
+                                in every lifetime, I pray that you will always be my Amma.
+                            </p>
+                            <p>
+                                You are one of the blessings I never stop asking God for<br>
+                                all my lifetime.<br>
+                                All I ever wish for is to have you as my Amma,<br>
+                                in every year, every lifetime, and every chapter of my life. ❤️
+                            </p>
+                        </div>
+                        <div class="btn-row">
+                            <button type="button" class="btn-ghost prev-wish-btn" data-prev="1">← Back</button>
+                            <button id="to-note-btn" type="button" class="btn-gold">Leave a Note ✍️</button>
+                        </div>
+                    </div>
+
+                    <div class="wish-dots" aria-label="Wish progress" style="margin-top: 22px; margin-bottom: 0;">
+                        <span class="wish-dot active" id="wish-dot-0"></span>
+                        <span class="wish-dot" id="wish-dot-1"></span>
+                        <span class="wish-dot" id="wish-dot-2"></span>
+                    </div>
+                </article>
+
+                <!-- STEP 4: LEAVE A NOTE (Silent Supabase REST Save) -->
+                <section id="step-4" class="glass-card hidden">
+                    <div id="note-form-wrap">
+                        <h2 class="headline" style="font-size: clamp(1.7rem, 5.2vw, 2.15rem); margin-bottom: 20px;">Leave a Note 💌</h2>
+                        <textarea
+                            id="amma-note"
+                            class="note-textarea"
+                            placeholder="Type here..."
+                            aria-label="Leave a note"
+                        ></textarea>
+                        <p id="note-feedback" class="note-feedback"></p>
+                        <div class="btn-row">
+                            <button id="send-note-btn" type="button" class="btn-gold">Send</button>
+                            <button id="back-to-step3-btn" type="button" class="btn-ghost">← Read Wishes Again</button>
+                        </div>
+                    </div>
+
+                    <div id="thank-you-wrap" class="thank-you-state hidden">
+                        <div class="check-circle" aria-hidden="true">✓</div>
+                        <p class="eyebrow">Sent with Love</p>
+                        <h2 class="headline" style="font-size: clamp(1.8rem, 5.2vw, 2.2rem);">Thank You, Amma! 🩷</h2>
+                        <p id="thank-you-text" class="subtext">
+                            Your note made my 2027 start even brighter. ✨
+                        </p>
+                        <div class="btn-row">
+                            <button id="replay-btn" type="button" class="btn-ghost">Back to Letter</button>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- RIGHT SIDE STICKER PHOTO (DSR1.jpeg) -->
+            <aside class="sticker-slot sticker-right" aria-label="Right memory sticker">
+                <div class="sticker-card">
+                    <span class="sticker-tape" aria-hidden="true"></span>
+                    <div class="sticker-frame" id="frame-2">
+                        <img id="img-sticker-2" class="hidden" alt="Amma sticker photo 2" />
+                        <div class="sticker-placeholder" id="ph-2">
+                            <span class="ph-emoji">🍫</span>
+                            <span class="ph-text">Amma Sticker 2<br>(DSR1.jpeg)</span>
+                        </div>
+                    </div>
+                    <p class="sticker-caption">Always grateful 💛</p>
+                    <label class="sticker-upload-badge" title="Upload cutout photo 2" aria-label="Upload cutout photo 2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                            <circle cx="12" cy="13" r="4"></circle>
+                        </svg>
+                        <input id="input-sticker-2" type="file" accept="image/*" class="hidden" />
+                    </label>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <script>
+        const CONFIG = {
+            SUPABASE_URL: 'https://fzfqaoeepwookmyoebaw.supabase.co',
+            SUPABASE_KEY: 'sb_publishable_zRF8GYOxwHs58Y9BGoAIGQ_BWTbs14n',
+            STICKER_1_FILES: ['DSR .jpeg', 'DSR.jpeg', 'DSR.jpg', 'DSR.png'],
+            STICKER_2_FILES: ['DSR1.jpeg', 'DSR1 .jpeg', 'DSR1.jpg', 'DSR1.png']
+        };
+
+        (function () {
+            const steps = [
+                document.getElementById('step-1'),
+                document.getElementById('step-2'),
+                document.getElementById('step-3'),
+                document.getElementById('step-4')
+            ];
+            const dots = [
+                document.getElementById('dot-1'),
+                document.getElementById('dot-2'),
+                document.getElementById('dot-3'),
+                document.getElementById('dot-4')
+            ];
+
+            let currentStep = 0;
+
+            function goToStep(index) {
+                const prev = steps[currentStep];
+                const next = steps[index];
+                if (!next || prev === next) return;
+
+                prev.classList.add('is-exiting');
+                setTimeout(() => {
+                    prev.classList.add('hidden');
+                    prev.classList.remove('is-exiting');
+                    next.classList.remove('hidden');
+                    currentStep = index;
+                    dots.forEach((dot, i) => {
+                        dot.classList.toggle('active', i === index);
+                        dot.classList.toggle('done', i < index);
+                    });
+                }, 320);
+            }
+
+            function setupSticker(imgId, placeholderId, inputId, candidates) {
+                const img = document.getElementById(imgId);
+                const ph = document.getElementById(placeholderId);
+                const input = document.getElementById(inputId);
+
+                function showImage(src) {
+                    img.onload = function () {
+                        img.classList.remove('hidden');
+                        ph.classList.add('hidden');
+                    };
+                    img.onerror = function () {
+                        img.classList.add('hidden');
+                        ph.classList.remove('hidden');
+                    };
+                    img.src = src;
+                }
+
+                function tryCandidate(idx) {
+                    if (idx >= candidates.length) return;
+                    const probe = new Image();
+                    probe.onload = function () { showImage(candidates[idx]); };
+                    probe.onerror = function () { tryCandidate(idx + 1); };
+                    probe.src = candidates[idx];
+                }
+
+                tryCandidate(0);
+
+                input.addEventListener('change', function (e) {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        showImage(ev.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            setupSticker('img-sticker-1', 'ph-1', 'input-sticker-1', CONFIG.STICKER_1_FILES);
+            setupSticker('img-sticker-2', 'ph-2', 'input-sticker-2', CONFIG.STICKER_2_FILES);
+
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            let bokeh = [];
+            let ambient = [];
+            let bursts = [];
+            const GOLD_PALETTE = ['#fff8e7', '#f6e2b3', '#e8c780', '#d4a652', '#f7c5be'];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                initBokeh();
+                initAmbient();
+            }
+
+            function initBokeh() {
+                bokeh = [];
+                const count = Math.min(Math.floor(width / 95), 14);
+                for (let i = 0; i < count; i++) {
+                    bokeh.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        r: Math.random() * 60 + 26,
+                        vx: (Math.random() - 0.5) * 0.16,
+                        vy: (Math.random() - 0.5) * 0.14,
+                        alpha: Math.random() * 0.09 + 0.03,
+                        color: i % 2 === 0 ? '#f6e2b3' : '#d86d83'
+                    });
+                }
+            }
+
+            function initAmbient() {
+                ambient = [];
+                const count = Math.min(Math.floor((width * height) / 20000), 48);
+                for (let i = 0; i < count; i++) {
+                    const isHeart = Math.random() > 0.58;
+                    ambient.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        size: isHeart ? (Math.random() * 4.5 + 3.5) : (Math.random() * 2.6 + 1.4),
+                        speedY: Math.random() * 0.36 + 0.14,
+                        drift: (Math.random() - 0.5) * 0.22,
+                        alpha: Math.random() * 0.5 + 0.18,
+                        phase: Math.random() * Math.PI * 2,
+                        color: GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)],
+                        isHeart: isHeart
+                    });
+                }
+            }
+
+            function spawnBurst(originX, originY, count) {
+                for (let i = 0; i < count; i++) {
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 5.8 + 1.8;
+                    bursts.push({
+                        x: originX,
+                        y: originY,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed - 1.8,
+                        size: Math.random() * 4.8 + 2.4,
+                        alpha: 1,
+                        decay: Math.random() * 0.011 + 0.008,
+                        gravity: 0.06,
+                        rot: Math.random() * Math.PI * 2,
+                        rotSpeed: (Math.random() - 0.5) * 0.12,
+                        color: GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)],
+                        isHeart: Math.random() > 0.5
+                    });
+                }
+            }
+
+            function drawHeart(x, y, s) {
+                ctx.beginPath();
+                ctx.moveTo(x, y + s * 0.35);
+                ctx.bezierCurveTo(x, y, x - s, y, x - s, y + s * 0.55);
+                ctx.bezierCurveTo(x - s, y + s * 1.1, x, y + s * 1.42, x, y + s * 1.72);
+                ctx.bezierCurveTo(x, y + s * 1.42, x + s, y + s * 1.1, x + s, y + s * 0.55);
+                ctx.bezierCurveTo(x + s, y, x, y, x, y + s * 0.35);
+                ctx.fill();
+            }
+
+            function drawSparkle(x, y, r, rot) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rot);
+                ctx.beginPath();
+                for (let i = 0; i < 4; i++) {
+                    ctx.lineTo(0, -r * 1.9);
+                    ctx.quadraticCurveTo(0, 0, r * 1.9, 0);
+                    ctx.rotate(Math.PI / 2);
+                }
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < bokeh.length; i++) {
+                    const o = bokeh[i];
+                    o.x += o.vx;
+                    o.y += o.vy;
+                    if (o.x < -o.r) o.x = width + o.r;
+                    if (o.x > width + o.r) o.x = -o.r;
+                    if (o.y < -o.r) o.y = height + o.r;
+                    if (o.y > height + o.r) o.y = -o.r;
+
+                    ctx.save();
+                    ctx.globalAlpha = o.alpha;
+                    ctx.fillStyle = o.color;
+                    ctx.beginPath();
+                    ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                for (let i = 0; i < ambient.length; i++) {
+                    const p = ambient[i];
+                    p.y -= p.speedY;
+                    p.x += Math.sin(p.phase) * 0.18 + p.drift;
+                    p.phase += 0.018;
+                    if (p.y < -20) { p.y = height + 20; p.x = Math.random() * width; }
+                    if (p.x < -20) p.x = width + 20;
+                    if (p.x > width + 20) p.x = -20;
+
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha * (0.6 + 0.4 * Math.sin(p.phase));
+                    ctx.fillStyle = p.color;
+                    ctx.shadowColor = 'rgba(246, 226, 179, 0.45)';
+                    ctx.shadowBlur = 9;
+                    if (p.isHeart) {
+                        drawHeart(p.x, p.y, p.size * 0.65);
+                    } else {
+                        drawSparkle(p.x, p.y, p.size * 0.6, p.phase * 0.15);
+                    }
+                    ctx.restore();
+                }
+
+                for (let i = bursts.length - 1; i >= 0; i--) {
+                    const b = bursts[i];
+                    b.x += b.vx;
+                    b.y += b.vy;
+                    b.vy += b.gravity;
+                    b.vx *= 0.985;
+                    b.rot += b.rotSpeed;
+                    b.alpha -= b.decay;
+                    if (b.alpha <= 0) {
+                        bursts.splice(i, 1);
+                        continue;
+                    }
+                    ctx.save();
+                    ctx.globalAlpha = Math.max(0, b.alpha);
+                    ctx.fillStyle = b.color;
+                    ctx.shadowColor = 'rgba(246, 226, 179, 0.55)';
+                    ctx.shadowBlur = 10;
+                    if (b.isHeart) {
+                        drawHeart(b.x, b.y, b.size * 0.68);
+                    } else {
+                        drawSparkle(b.x, b.y, b.size * 0.65, b.rot);
+                    }
+                    ctx.restore();
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            window.addEventListener('load', function () {
+                resize();
+                animate();
+            });
+
+            document.getElementById('open-surprise-btn').addEventListener('click', function (e) {
+                const rect = e.currentTarget.getBoundingClientRect();
+                spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 48);
+                goToStep(1);
+            });
+
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            let currentOffsetX = 0;
+            let sideDirection = -1;
+
+            function dodgeNoButton(e) {
+                if (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+                const arena = document.getElementById('playful-arena');
+                const maxSide = arena ? Math.max(70, Math.min(130, (arena.clientWidth - noBtn.offsetWidth) / 2 - 8)) : 105;
+                currentOffsetX = sideDirection * (55 + Math.floor(Math.random() * Math.max(20, maxSide - 55)));
+                sideDirection *= -1;
+                const slightY = (Math.random() - 0.5) * 20;
+                noBtn.style.transform = `translate(${Math.round(currentOffsetX)}px, ${Math.round(slightY)}px)`;
+            }
+
+            ['mouseenter', 'pointerdown', 'touchstart', 'click'].forEach(evt => {
+                noBtn.addEventListener(evt, dodgeNoButton, { passive: false });
+            });
+
+            yesBtn.addEventListener('click', function (e) {
+                const rect = e.currentTarget.getBoundingClientRect();
+                spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 90);
+                setTimeout(() => spawnBurst(width / 2, height * 0.35, 50), 220);
+                goToStep(2);
+            });
+
+            const wishSlides = [
+                document.getElementById('wish-0'),
+                document.getElementById('wish-1'),
+                document.getElementById('wish-2')
+            ];
+            const wishDots = [
+                document.getElementById('wish-dot-0'),
+                document.getElementById('wish-dot-1'),
+                document.getElementById('wish-dot-2')
+            ];
+
+            function showWish(index) {
+                wishSlides.forEach((slide, i) => {
+                    slide.classList.toggle('hidden', i !== index);
+                });
+                wishDots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+            }
+
+            document.querySelectorAll('.next-wish-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const nextIdx = parseInt(this.dataset.next, 10);
+                    showWish(nextIdx);
+                    spawnBurst(width / 2, height * 0.35, 32);
+                });
+            });
+
+            document.querySelectorAll('.prev-wish-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const prevIdx = parseInt(this.dataset.prev, 10);
+                    showWish(prevIdx);
+                });
+            });
+
+            document.getElementById('to-note-btn').addEventListener('click', function () {
+                goToStep(3);
+            });
+
+            document.getElementById('back-to-step3-btn').addEventListener('click', function () {
+                showWish(0);
+                goToStep(2);
+            });
+
+            const ammaNote = document.getElementById('amma-note');
+            const noteFeedback = document.getElementById('note-feedback');
+            const sendNoteBtn = document.getElementById('send-note-btn');
+            const noteFormWrap = document.getElementById('note-form-wrap');
+            const thankYouWrap = document.getElementById('thank-you-wrap');
+            const thankYouText = document.getElementById('thank-you-text');
+
+            function showThankYou(customMessage) {
+                spawnBurst(width / 2, height * 0.42, 70);
+                noteFormWrap.classList.add('hidden');
+                thankYouWrap.classList.remove('hidden');
+                if (customMessage) thankYouText.textContent = customMessage;
+            }
+
+            sendNoteBtn.addEventListener('click', async function () {
+                const msg = ammaNote.value.trim();
+                if (!msg) {
+                    noteFeedback.textContent = 'Type even a tiny hello first, Amma 🩷';
+                    ammaNote.focus();
+                    return;
+                }
+
+                noteFeedback.textContent = '';
+                sendNoteBtn.disabled = true;
+                sendNoteBtn.textContent = 'Sending...';
+
+                try {
+                    const response = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/amma_notes`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'apikey': CONFIG.SUPABASE_KEY,
+                            'Authorization': `Bearer ${CONFIG.SUPABASE_KEY}`,
+                            'Prefer': 'return=minimal'
+                        },
+                        body: JSON.stringify({ note: msg })
+                    });
+
+                    if (!response.ok) {
+                        const errText = await response.text();
+                        throw new Error(errText || `HTTP ${response.status}`);
+                    }
+
+                    ammaNote.value = '';
+                    showThankYou('Your note has been saved silently for me! Thank you, Amma 🩷');
+                } catch (err) {
+                    console.error('Supabase insert error:', err);
+                    noteFeedback.textContent = `Could not save right now (${err.message}) 🩷`;
+                } finally {
+                    sendNoteBtn.disabled = false;
+                    sendNoteBtn.textContent = 'Send';
+                }
+            });
+
+            document.getElementById('replay-btn').addEventListener('click', function () {
+                thankYouWrap.classList.add('hidden');
+                noteFormWrap.classList.remove('hidden');
+                showWish(0);
+                goToStep(2);
+            });
+        })();
+    </script>
+</body>
+</html>

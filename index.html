@@ -17,6 +17,7 @@
         :root {
             --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
             --font-body: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
 
             --bg-deep: #15060a;
             --bg-rosewood: #2a0c14;
@@ -52,6 +53,14 @@
 
         button, textarea {
             font-family: inherit;
+        }
+
+        .emoji-badge {
+            font-family: var(--font-emoji);
+            -webkit-text-fill-color: initial;
+            background: none;
+            font-style: normal;
+            font-weight: 400;
         }
 
         .hidden {
@@ -221,6 +230,7 @@
         .sticker-placeholder .ph-emoji {
             font-size: 2.2rem;
             line-height: 1;
+            font-family: var(--font-emoji);
         }
 
         .sticker-placeholder .ph-text {
@@ -368,9 +378,8 @@
             font-size: clamp(1.9rem, 5.8vw, 2.55rem);
             font-weight: 600;
             line-height: 1.2;
-            background: linear-gradient(180deg, var(--gold-100) 0%, var(--gold-200) 58%, var(--gold-400) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: var(--gold-100);
+            text-shadow: 0 2px 18px rgba(246, 226, 179, 0.22);
             margin-bottom: 16px;
         }
 
@@ -681,22 +690,22 @@
                             <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
                         </svg>
                     </div>
-                    <p class="eyebrow" style="margin-bottom: 10px; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: none; color: var(--blush-soft);">This is for you, Amma 🩷</p>
-                    <h1 class="headline" style="font-size: clamp(2.3rem, 7vw, 3rem); font-weight: 700; margin-bottom: 28px; line-height: 1.15;">Happy New Year 2027, Amma 🩷🌍</h1>
+                    <p class="eyebrow" style="margin-bottom: 10px; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: none; color: var(--blush-soft);">This is for you, Amma <span class="emoji-badge">🩷</span></p>
+                    <h1 class="headline" style="font-size: clamp(2.3rem, 7vw, 3rem); font-weight: 700; margin-bottom: 28px; line-height: 1.15;">Happy New Year 2027, Amma <span class="emoji-badge">🩷🌍</span></h1>
                     <button id="open-surprise-btn" type="button" class="btn-gold">Open Surprise</button>
                 </section>
 
                 <!-- STEP 2: PLAYFUL YES / NO (Silent side-to-side dodging No) -->
                 <section id="step-2" class="glass-card hidden">
-                    <p class="eyebrow">Quick Question 💌</p>
+                    <p class="eyebrow">Quick Question <span class="emoji-badge">💌</span></p>
                     <h2 class="headline" style="font-size: clamp(1.55rem, 4.8vw, 2.05rem);">
                         No matter how many years pass, can I still expect this same love... and the scoldings for eating too many chocolates?
                     </h2>
                     <div class="ornament-line" aria-hidden="true"></div>
                     <div class="playful-arena" id="playful-arena">
                         <div class="btn-row">
-                            <button id="yes-btn" type="button" class="btn-gold">Always, without a doubt! 🩷</button>
-                            <button id="no-btn" type="button" class="btn-ghost no-btn">No 🙈</button>
+                            <button id="yes-btn" type="button" class="btn-gold">Always, without a doubt! <span class="emoji-badge">🩷</span></button>
+                            <button id="no-btn" type="button" class="btn-ghost no-btn">No <span class="emoji-badge">🙈</span></button>
                         </div>
                     </div>
                 </section>
@@ -708,11 +717,11 @@
                         <div class="letter-stanzas" style="margin-top: 8px;">
                             <p>
                                 You walked into my life at just the right moment<br>
-                                and made everything feel softer, safer, and full of light. ✨
+                                and made everything feel softer, safer, and full of light. <span class="emoji-badge">✨</span>
                             </p>
                             <p>
                                 Your warmth, your care, and even the little scoldings<br>
-                                have shaped me in ways words can barely reach. 🩷
+                                have shaped me in ways words can barely reach. <span class="emoji-badge">🩷</span>
                             </p>
                         </div>
                         <div class="btn-row">
@@ -726,7 +735,7 @@
                             <p>
                                 For 2027, all I wish for you is endless happiness,<br>
                                 health, days that stay gentle on your heart,<br>
-                                and all the good things in the world, Amma. 🤍✨
+                                and all the good things in the world, Amma. <span class="emoji-badge">🤍✨</span>
                             </p>
                             <p>
                                 You deserve every bit of peace and joy<br>
@@ -750,12 +759,12 @@
                                 You are one of the blessings I never stop asking God for<br>
                                 all my lifetime.<br>
                                 All I ever wish for is to have you as my Amma,<br>
-                                in every year, every lifetime, and every chapter of my life. ❤️
+                                in every year, every lifetime, and every chapter of my life. <span class="emoji-badge">❤️</span>
                             </p>
                         </div>
                         <div class="btn-row">
                             <button type="button" class="btn-ghost prev-wish-btn" data-prev="1">← Back</button>
-                            <button id="to-note-btn" type="button" class="btn-gold">Leave a Note ✍️</button>
+                            <button id="to-note-btn" type="button" class="btn-gold">Leave a Note <span class="emoji-badge">✍️</span></button>
                         </div>
                     </div>
 
@@ -766,10 +775,10 @@
                     </div>
                 </article>
 
-                <!-- STEP 4: LEAVE A NOTE (Silent Supabase REST Save) -->
+                <!-- STEP 4: LEAVE A NOTE (Silent Formspree Save + Local Backup) -->
                 <section id="step-4" class="glass-card hidden">
                     <div id="note-form-wrap">
-                        <h2 class="headline" style="font-size: clamp(1.7rem, 5.2vw, 2.15rem); margin-bottom: 20px;">Leave a Note 💌</h2>
+                        <h2 class="headline" style="font-size: clamp(1.7rem, 5.2vw, 2.15rem); margin-bottom: 20px;">Leave a Note <span class="emoji-badge">💌</span></h2>
                         <textarea
                             id="amma-note"
                             class="note-textarea"
@@ -786,9 +795,9 @@
                     <div id="thank-you-wrap" class="thank-you-state hidden">
                         <div class="check-circle" aria-hidden="true">✓</div>
                         <p class="eyebrow">Sent with Love</p>
-                        <h2 class="headline" style="font-size: clamp(1.8rem, 5.2vw, 2.2rem);">Thank You, Amma! 🩷</h2>
+                        <h2 class="headline" style="font-size: clamp(1.8rem, 5.2vw, 2.2rem);">Thank You, Amma! <span class="emoji-badge">🩷</span></h2>
                         <p id="thank-you-text" class="subtext">
-                            Your note made my 2027 start even brighter. ✨
+                            Your note made my 2027 start even brighter. <span class="emoji-badge">✨</span>
                         </p>
                         <div class="btn-row">
                             <button id="replay-btn" type="button" class="btn-ghost">Back to Letter</button>
@@ -825,8 +834,7 @@
 
     <script>
         const CONFIG = {
-            SUPABASE_URL: 'https://fzfqaoeepwookmyoebaw.supabase.co',
-            SUPABASE_KEY: 'sb_publishable_zRF8GYOxwHs58Y9BGoAIGQ_BWTbs14n',
+            FORMSPREE_URL: 'https://formspree.io/f/mnpvrlva',
             STICKER_1_FILES: ['DSR .jpeg', 'DSR.jpeg', 'DSR.jpg', 'DSR.png'],
             STICKER_2_FILES: ['DSR1.jpeg', 'DSR1 .jpeg', 'DSR1.jpg', 'DSR1.png']
         };
@@ -1166,6 +1174,15 @@
             const thankYouWrap = document.getElementById('thank-you-wrap');
             const thankYouText = document.getElementById('thank-you-text');
 
+            function saveLocalBackup(noteText) {
+                try {
+                    const key = 'amma_2027_notes_backup';
+                    const existing = JSON.parse(localStorage.getItem(key) || '[]');
+                    existing.push({ note: noteText, savedAt: new Date().toISOString() });
+                    localStorage.setItem(key, JSON.stringify(existing));
+                } catch (_) {}
+            }
+
             function showThankYou(customMessage) {
                 spawnBurst(width / 2, height * 0.42, 70);
                 noteFormWrap.classList.add('hidden');
@@ -1184,29 +1201,30 @@
                 noteFeedback.textContent = '';
                 sendNoteBtn.disabled = true;
                 sendNoteBtn.textContent = 'Sending...';
+                saveLocalBackup(msg);
 
                 try {
-                    const response = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/amma_notes`, {
+                    const response = await fetch(CONFIG.FORMSPREE_URL, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
-                            'apikey': CONFIG.SUPABASE_KEY,
-                            'Authorization': `Bearer ${CONFIG.SUPABASE_KEY}`,
-                            'Prefer': 'return=minimal'
+                            'Accept': 'application/json'
                         },
-                        body: JSON.stringify({ note: msg })
+                        body: JSON.stringify({
+                            from: 'Amma (2027 Surprise)',
+                            message: msg,
+                            submittedAt: new Date().toISOString()
+                        })
                     });
 
                     if (!response.ok) {
-                        const errText = await response.text();
-                        throw new Error(errText || `HTTP ${response.status}`);
+                        throw new Error(`HTTP ${response.status}`);
                     }
 
                     ammaNote.value = '';
                     showThankYou('Your note has been saved silently for me! Thank you, Amma 🩷');
                 } catch (err) {
-                    console.error('Supabase insert error:', err);
-                    noteFeedback.textContent = `Could not save right now (${err.message}) 🩷`;
+                    noteFeedback.textContent = `Could not send online (${err.message}), kept safely in browser backup 🩷`;
                 } finally {
                     sendNoteBtn.disabled = false;
                     sendNoteBtn.textContent = 'Send';
